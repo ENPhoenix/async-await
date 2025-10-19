@@ -10,7 +10,14 @@ class GameSaving {
 }
 
 export default class GameSavingLoader {
-  static load() {
-    return read().then(data => json(data)).then(str => JSON.parse(str)).then(data => new GameSaving(data));
+  static async load() {
+    try {
+      const data = await read();
+      const str = await json(data);
+      const parsedData = JSON.parse(str);
+      return new GameSaving(parsedData);
+    } catch (error) {
+      throw new Error('Failed to load game saving: ' + error.message);
+    }
   }
 }
